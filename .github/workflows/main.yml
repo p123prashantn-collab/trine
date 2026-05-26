@@ -1,0 +1,32 @@
+name: YOLO Training
+
+on:
+  workflow_dispatch:
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+
+    steps:
+
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Setup Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+
+    - name: Install dependencies
+      run: |
+        pip install -r requirements.txt
+
+    - name: Run Training
+      run: |
+        python train.py
+
+    - name: Upload PT file
+      uses: actions/upload-artifact@v4
+      with:
+        name: trained-model
+        path: runs/detect/train/weights/best.pt
